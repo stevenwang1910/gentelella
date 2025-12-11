@@ -82,6 +82,7 @@ export default defineConfig(({ mode }) => {
         form_upload: 'production/form_upload.html',
         form_validation: 'production/form_validation.html',
         form_wizards: 'production/form_wizards.html',
+        form_builder: 'production/form_builder.html',
 
         general_elements: 'production/general_elements.html',
         media_gallery: 'production/media_gallery.html',

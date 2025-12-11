@@ -1,0 +1,141 @@
+// Form Builder Styles
+
+// Draggable Elements
+.draggable-element {
+  padding: 10px;
+  margin: 5px 0;
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: move;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: #e9e9e9;
+    border-color: #ccc;
+  }
+
+  &.dragging {
+    opacity: 0.5;
+    transform: scale(0.98);
+  }
+}
+
+// Form Canvas
+#form-canvas {
+  min-height: 500px;
+  padding: 20px;
+  background-color: #fafafa;
+  border: 2px dashed #ddd;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+
+  &.dragover {
+    border-color: #007bff;
+    background-color: #f0f8ff;
+  }
+}
+
+// Form Elements on Canvas
+.form-element {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .drag-handle {
+    cursor: grab;
+    margin-bottom: 10px;
+    color: #999;
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 30px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: #007bff;
+    }
+  }
+
+  .element-content {
+    margin-bottom: 10px;
+  }
+
+  .element-actions {
+    display: flex;
+    gap: 5px;
+    justify-content: flex-end;
+  }
+}
+
+// Form Preview
+#form-preview {
+  min-height: 500px;
+  padding: 20px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+// Element Groups
+.element-group {
+  margin-bottom: 20px;
+
+  h5 {
+    margin-bottom: 10px;
+    color: #333;
+    font-weight: 600;
+  }
+}
+
+// Form Configuration
+#form-config {
+  .form-control {
+    margin-bottom: 15px;
+  }
+}
+
+// Modal Styles
+.modal {
+  z-index: 9999;
+}
+
+.modal-content {
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+  background-color: #007bff;
+  color: #fff;
+  border-bottom: none;
+}
+
+.modal-footer {
+  border-top: none;
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column;
+  }
+
+  .col-md-3, .col-md-6 {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+}
