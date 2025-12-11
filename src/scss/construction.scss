@@ -1,0 +1,300 @@
+// 建筑行业数字大屏专属样式
+// 主色调：工程蓝 - 匹配项目主题配色风格，代表专业、可靠、科技感
+$construction-primary: #2A3F54; // 项目主题色
+$construction-primary-light: #3A536B;
+$construction-primary-dark: #1E2E3D;
+$construction-primary-lighter: #3A536B;
+
+// 辅助色 - 符合建筑行业视觉规范
+$construction-success: #26B99A; // 安全绿 - 符合项目绿色系配色
+$construction-warning: #F39C12; // 警示黄 - 标准工程警示色
+$construction-danger: #E74C3C; // 危险红 - 标准安全警示色
+$construction-info: #3498DB; // 信息蓝 - 用于中性信息展示
+
+// 背景色 - 浅色主题，符合专业大屏视觉规范
+$construction-bg: #F5F7FA; // 页面背景色，与项目浅色主题保持一致
+$construction-dark-bg: #2A3F54; // 深色背景色
+$construction-card-bg: #FFFFFF; // 卡片背景色，采用白色提升可读性
+$construction-card-border: #E6E9ED; // 卡片边框色
+
+// 文字颜色 - 确保良好的对比度和可读性
+$construction-text-primary: #2A3F54; // 主文字颜色
+$construction-text-secondary: #73879C; // 次要文字颜色
+$construction-text-muted: #ABB7B7; // 辅助文字颜色
+
+.page-construction {
+  background-color: $construction-bg;
+  color: $construction-text-primary;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  
+  .right_col {
+    background-color: $construction-bg;
+    min-height: calc(100vh - 70px);
+    padding: 20px;
+  }
+  
+  // 顶部筛选栏
+  .top-filter-bar {
+    background: $construction-card-bg;
+    border: 1px solid $construction-card-border;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    
+    .screen-title {
+      color: $construction-text-primary;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+    }
+    
+    .filter-controls {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 15px;
+      
+      .form-select {
+        background: #ffffff;
+        border: 1px solid $construction-card-border;
+        color: $construction-text-primary;
+        font-size: 13px;
+        
+        &:focus {
+          border-color: $construction-primary;
+          box-shadow: 0 0 0 0.25rem rgba(42, 63, 84, 0.1);
+        }
+        
+        option {
+          background: $construction-card-bg;
+          color: $construction-text-primary;
+        }
+      }
+      
+      .btn-primary {
+        background: $construction-primary;
+        border-color: $construction-primary;
+        font-size: 13px;
+        padding: 6px 12px;
+        
+        &:hover {
+          background: $construction-primary-dark;
+          border-color: $construction-primary-dark;
+        }
+      }
+      
+      .live-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: $construction-success;
+        font-weight: 500;
+        font-size: 13px;
+        
+        .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: $construction-success;
+          animation: pulse 2s infinite;
+        }
+      }
+      
+      .update-time {
+        color: $construction-text-secondary;
+        font-size: 12px;
+      }
+    }
+  }
+  
+  // 主内容区
+  .main-content {
+    padding: 0;
+    overflow: visible;
+    min-height: auto;
+  }
+  
+  // 统计卡片样式
+  .stat-card {
+    background: $construction-card-bg;
+    border: 1px solid $construction-card-border;
+    border-radius: 8px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      border-color: $construction-primary;
+    }
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      float: left;
+      margin-right: 15px;
+    }
+
+    .stat-info {
+      overflow: hidden;
+
+      .stat-label {
+        font-size: 14px;
+        color: $construction-text-secondary;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 500;
+      }
+
+      .stat-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: $construction-text-primary;
+        margin-bottom: 5px;
+      }
+
+      .stat-change {
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-weight: 500;
+
+        &.positive {
+          color: $construction-success;
+        }
+
+        &.negative {
+          color: $construction-danger;
+        }
+      }
+    }
+
+    &.project-progress {
+      .stat-icon {
+        background: rgba(52, 152, 219, 0.1);
+        color: $construction-info;
+      }
+    }
+
+    &.safety-score {
+      .stat-icon {
+        background: rgba(38, 185, 154, 0.1);
+        color: $construction-success;
+      }
+    }
+
+    &.resource-utilization {
+      .stat-icon {
+        background: rgba(243, 156, 18, 0.1);
+        color: $construction-warning;
+      }
+    }
+
+    &.cost-consumption {
+      .stat-icon {
+        background: rgba(231, 76, 60, 0.1);
+        color: $construction-danger;
+      }
+    }
+  }
+  
+  // 图表卡片样式
+  .chart-card {
+    background: $construction-card-bg;
+    border: 1px solid $construction-card-border;
+    border-radius: 8px;
+    padding: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      border-color: $construction-primary;
+    }
+    
+    .card-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid $construction-card-border;
+      background: #fafbfc;
+      
+      h3 {
+        color: $construction-text-primary;
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0;
+      }
+    }
+    
+    .card-body {
+      flex: 1;
+      padding: 20px;
+      
+      .chart-container {
+        width: 100%;
+        height: 350px;
+      }
+      
+      #ganttChart.chart-container {
+        height: 420px;
+      }
+    }
+  }
+  
+  // 响应式布局
+  @media (max-width: 1200px) {
+    .chart-card .card-body .chart-container {
+      height: 300px;
+    }
+    
+    .stat-value {
+      font-size: 1.5rem !important;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .top-filter-bar {
+      padding: 1rem;
+      
+      .screen-title {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+      }
+    }
+    
+    .main-content {
+      padding: 1rem;
+    }
+    
+    .stat-card {
+      padding: 1rem;
+    }
+    
+    .chart-card .card-body .chart-container {
+      height: 250px;
+    }
+  }
+}
+
+// 脉冲动画
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

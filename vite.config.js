@@ -75,6 +75,7 @@ export default defineConfig(({ mode }) => {
         index2: 'production/index2.html',
         index3: 'production/index3.html',
         index4: 'production/index4.html',
+        indexConstruction: 'production/index-construction.html',
 
         form: 'production/form.html',
         form_advanced: 'production/form_advanced.html',
